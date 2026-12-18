@@ -151,5 +151,5 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 
 </div>
 
-</body>
+<style>.anim-wait{animation-play-state:paused!important}</style><script>(function(){if(!('IntersectionObserver' in window))return;var els=[].slice.call(document.querySelectorAll('.anim-drop,.anim-pop,.anim-slide,.anim-slide2'));var vh=window.innerHeight;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('anim-wait');io.unobserve(e.target);}});},{threshold:0.25});els.forEach(function(el){if(el.getBoundingClientRect().top>vh*0.8){el.classList.add('anim-wait');io.observe(el);}});})();</script></body>
 </html>

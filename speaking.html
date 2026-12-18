@@ -55,6 +55,7 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 .badge .band{position:absolute;left:0;right:0;bottom:0;height:16px;background:#F4AEB8;border-radius:0 0 10px 10px}
 .badge:nth-child(3n+2) .band{background:#C2566A}.badge:nth-child(3) .band,.badge:nth-child(6) .band{background:#4A2550}
 .badge:hover,.badge:focus-visible,.badge:active{transform:translateY(-18px) rotate(0deg) scale(1.06);z-index:5;box-shadow:0 22px 40px rgba(34,6,11,.6)}
+@media (min-width: 641px){.badge{width:244px;min-height:178px;padding:40px 20px 34px}.badge .org{font-size:26px}.badge .who{font-size:12px}.badge .host{font-size:17px}.badge .slot{width:40px;margin-left:-20px}}
 @media (max-width: 640px){.badge{width:calc(50% + 4px);min-height:132px;padding:30px 12px 26px}.badge .org{font-size:20px}}
 .letterboard{position:relative;width:min(900px,100%);padding:clamp(26px,4vw,44px) clamp(16px,4vw,48px) 54px;background-color:#2A060C;background-image:repeating-linear-gradient(180deg,rgba(0,0,0,.35) 0 2px,transparent 2px 9px);border:14px solid #3D0A12;box-shadow:inset 0 0 0 2px rgba(243,233,214,.08),inset 0 8px 24px rgba(0,0,0,.55),0 20px 44px rgba(34,6,11,.55);border-radius:6px;box-sizing:border-box}
 .letterboard ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -117,7 +118,7 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 </section>
 
 <section aria-label="Topics" style="padding: 104px clamp(18px, 4vw, 48px); border-top: 1px solid rgba(243, 233, 214, 0.28); display: flex; flex-direction: column; align-items: center; gap: 26px">
-<div style="align-self: stretch; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
 <p class="lab">On the bill</p>
 <span style="font-family: 'Nothing You Could Do', 'Segoe Print', cursive; color: #F4AEB8; font-size: 22px; transform: rotate(-3deg)">pick a topic, or bring one</span>
 </div>
@@ -131,12 +132,12 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 </ul><span class="lb-foot">Now playing · keynotes · panels · workshops</span></div>
 </section>
 
-<section aria-label="Past hosts" style="padding: 104px clamp(22px, 4vw, 48px); border-top: 1px solid rgba(243, 233, 214, 0.28); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 80px">
-<div style="display: flex; flex-direction: column; gap: 14px">
+<section aria-label="Past hosts" style="padding: 104px clamp(22px, 4vw, 48px); border-top: 1px solid rgba(243, 233, 214, 0.28); display: flex; flex-direction: column; align-items: center; gap: 20px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
 <p class="lab">Rooms I’ve been in</p>
 
 </div>
-<ul class="wide badges" aria-label="Past hosts">
+<ul class="badges" aria-label="Past hosts" style="max-width: 1080px; justify-content: center">
 <li class="badge" tabindex="0" style="--r:-6deg;--t:0px"><span class="slot" aria-hidden="true"></span><span class="who">Workshop</span><span class="org">Washington University in St. Louis</span><span class="band" aria-hidden="true"></span></li>
 <li class="badge" tabindex="0" style="--r:4deg;--t:22px"><span class="slot" aria-hidden="true"></span><span class="who">Podcast</span><span class="org">Friends of Franz</span><span class="host">by Chris Franz</span><span class="band" aria-hidden="true"></span></li>
 <li class="badge" tabindex="0" style="--r:-2deg;--t:8px"><span class="slot" aria-hidden="true"></span><span class="who">Fireside chat</span><span class="org">The Asian American Foundation</span><span class="band" aria-hidden="true"></span></li>
@@ -170,5 +171,5 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 
 </div>
 
-</body>
+<style>.anim-wait{animation-play-state:paused!important}</style><script>(function(){if(!('IntersectionObserver' in window))return;var els=[].slice.call(document.querySelectorAll('.anim-drop,.anim-pop,.anim-slide,.anim-slide2'));var vh=window.innerHeight;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('anim-wait');io.unobserve(e.target);}});},{threshold:0.25});els.forEach(function(el){if(el.getBoundingClientRect().top>vh*0.8){el.classList.add('anim-wait');io.observe(el);}});})();</script></body>
 </html>
