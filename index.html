@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home, in scenes</title>
+<title>Kimmy Wu, LMHC — Relational &amp; Sex Therapy in New York</title>
 <meta name="description" content="Kimmy Wu, LMHC, NCC — relational and sex therapy in New York, for the feelings you haven’t found words for yet.">
-<meta property="og:title" content="Home, in scenes">
+<meta property="og:title" content="Kimmy Wu, LMHC — Relational &amp; Sex Therapy in New York">
 <meta property="og:description" content="Kimmy Wu, LMHC, NCC — relational and sex therapy in New York, for the feelings you haven’t found words for yet.">
 <meta property="og:image" content="https://kimmywu.com/assets/headshot.webp">
 <meta name="theme-color" content="#5A0B15">
@@ -15,7 +15,7 @@
 <style>
 body{margin:0;background:#5A0B15}
 .tag-phone{display:none}
-@media (max-width: 640px){.tag-desk{display:none}.tag-phone{display:block}.mainnav{flex-wrap:nowrap!important;justify-content:space-between!important;gap:0 10px!important;align-self:stretch!important;min-width:0!important;letter-spacing:.08em!important;font-size:14px!important}.mainnav span{display:none}.collage{aspect-ratio:560/860!important}}
+@media (max-width: 640px){.tag-desk{display:none}.tag-phone{display:block}.mainnav{flex-wrap:nowrap!important;justify-content:space-between!important;gap:0 10px!important;align-self:stretch!important;min-width:0!important;letter-spacing:.08em!important;font-size:14px!important}.mainnav span{display:none}.collage{aspect-ratio:560/760!important}}
 .pat{background-color:#5A0B15;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .91 0 0 0 0 .84 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(243,233,214,.028) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(34,6,11,.10) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 30%,rgba(122,20,34,.35),transparent 70%);background-size:220px 220px,auto,auto,100% 100%}
 a{color:#F3E9D6}a:hover{color:#FFFFFF}
 .collage{max-width:100%}
@@ -204,7 +204,7 @@ function vals(){var nb=S.nb,st=S.st,sn=S.sn,open=Math.min(1,Math.max(0,(nb-0.1)/
 var v={coverAngle:Math.round(-open*176),coverSkew:(s*-9).toFixed(2),coverBend:(1-s*0.14).toFixed(3),coverSheen:(s*0.18).toFixed(3),coverRound:Math.round(6+s*40),coverShade:(s*0.35).toFixed(3),curl:(-s*34).toFixed(1),shadeA:(s*0.18).toFixed(3),shadeB:(0.04+s*0.3).toFixed(3),castShadow:(s*0.35).toFixed(3),coverTextOp:open<0.5?1:0,stepNum:String(step+1),threadPct:Math.round(Math.min(1,Math.max(0,st))*100),snapA:Math.round((1-sn)*-60),snapB:Math.round((1-sn)*60),snapARot:(-2-(1-sn)*8).toFixed(1),snapBRot:(1.5+(1-sn)*8).toFixed(1),snapOp:(0.2+0.8*sn).toFixed(2)};
 for(var i=0;i<3;i++){v['step'+i+'bg']=i===step?on:'transparent';v['step'+i+'op']=i<=step?1:0.45;}return v;}
 function render(){var v=vals();tpl.forEach(function(t){t[0].setAttribute(t[1],t[2].replace(/\{\{(\w+)\}\}/g,function(_,k){return k in v?v[k]:'';}));});}
-var raf=null;function onScroll(){if(raf)return;raf=requestAnimationFrame(function(){raf=null;S.nb=prog('nb');S.st=prog('st');S.sn=enter('sn');render();});}
+var raf=null;function onScroll(){if(raf)return;raf=requestAnimationFrame(function(){raf=null;S.nb=prog('nb');S.st=prog('steps');S.sn=enter('snap');render();});}
 var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
 function apply(){if(mq.matches){window.removeEventListener('scroll',onScroll);S={nb:1,st:0.99,sn:1};render();}else{window.addEventListener('scroll',onScroll,{passive:true});onScroll();}}
 if(mq.addEventListener)mq.addEventListener('change',apply);apply();window.addEventListener('resize',onScroll);
