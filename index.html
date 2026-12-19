@@ -50,6 +50,9 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 .pat{min-height:100vh;display:flex;flex-direction:column}.pat>*{flex:none}.pat>footer{margin-top:auto}
 .mainnav{position:relative;z-index:30}header:has(.mainnav){z-index:40!important}
 @media (max-width:640px){.mainnav>.navdrop:first-child .drop{left:-2px!important;transform:rotate(-3deg)!important}}
+html.nbcurl-on .nbcover{opacity:0!important}
+@media (max-width: 640px){#menu{height:1150px!important}}
+@media (max-width: 640px){.nbtitle{padding:22px 26px!important;max-width:68%;box-sizing:border-box}.nbtitle>span{font-size:30px!important;line-height:1.15!important;text-wrap:balance}}
 </style>
 <style>html,body{overflow-x:clip}</style><link rel="canonical" href="https://kimmywu.com/"><meta property="og:url" content="https://kimmywu.com/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Kimmy Wu, LMHC, NCC", "url": "https://kimmywu.com/", "description": "Relational, sex and individual therapy in New York. Telehealth across New York State.", "areaServed": "New York State", "founder": {"@type": "Person", "name": "Kimmy Wu", "jobTitle": "Licensed Mental Health Counselor", "url": "https://kimmywu.com/about"}}</script></head>
 <body>
@@ -127,8 +130,8 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 </a>
 </div>
 </div>
-<div aria-hidden="true" style="position: absolute; inset: 0; transform-origin: 0; transform: 0; backface-visibility: hidden; background: #2E0610; border-radius: 0; box-shadow: 0 18px 40px rgba(28, 4, 8, 0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 1px solid rgba(243, 233, 214, 0.2)" data-tpl-style="position: absolute; inset: 0; transform-origin: {{coverOrigin}}; transform: {{coverTf}}; backface-visibility: hidden; background: #2E0610; border-radius: {{coverRadius}}; box-shadow: 0 18px 40px rgba(28, 4, 8, 0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 1px solid rgba(243, 233, 214, 0.2)">
-<div style="border: 1px solid rgba(243, 233, 214, 0.5); padding: 26px 34px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div class="nbcover" aria-hidden="true" style="position: absolute; inset: 0; transform-origin: 0; transform: 0; backface-visibility: hidden; background: #2E0610; border-radius: 0; box-shadow: 0 18px 40px rgba(28, 4, 8, 0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 1px solid rgba(243, 233, 214, 0.2)" data-tpl-style="position: absolute; inset: 0; transform-origin: {{coverOrigin}}; transform: {{coverTf}}; backface-visibility: hidden; background: #2E0610; border-radius: {{coverRadius}}; box-shadow: 0 18px 40px rgba(28, 4, 8, 0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 1px solid rgba(243, 233, 214, 0.2)">
+<div class="nbtitle" style="border: 1px solid rgba(243, 233, 214, 0.5); padding: 26px 34px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
 <span style="font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-style: italic; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; color: #F3E9D6">notes on the unnamed</span>
 </div>
 <div style="position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(0, rgba(243, 233, 214, 0), rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0))" data-tpl-style="position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient({{coverDir}}, rgba(243, 233, 214, {{coverSheen}}), rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, {{coverShade}}))"></div>
@@ -209,6 +212,53 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 
 <a class="fab-consult" href="https://goldfashioned.sessionshealth.com/" target="_blank" rel="noopener">Let’s talk &rarr;</a>
 <script>if(typeof window!=='undefined'&&!window.__navTap){window.__navTap=1;document.addEventListener('click',function(e){var m=window.matchMedia&&matchMedia('(hover: none), (max-width: 640px)').matches;var a=e.target.closest&&e.target.closest('.navdrop > a:not(.drop)');document.querySelectorAll('.navdrop.open').forEach(function(d){if(!d.contains(e.target))d.classList.remove('open');});if(!m||!a)return;var d=a.parentNode;if(!d.classList.contains('open')){e.preventDefault();e.stopPropagation();d.classList.add('open');}},true);}</script>
+<script>if(typeof window!=='undefined'&&!window.__nbCurl){window.__nbCurl=1;(function(){
+var N=32,built=null,lastAng=null,b0=null;
+function setup(){
+  var cov=document.querySelector('.nbcover');if(!cov)return null;
+  var host=cov.parentNode;var box=host.querySelector('.nbcurl');
+  if(!box){box=document.createElement('div');box.className='nbcurl';box.setAttribute('aria-hidden','true');
+    box.style.cssText='position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;z-index:3';host.appendChild(box);}
+  
+  var W=cov.offsetWidth,H=cov.offsetHeight;if(!W||!H)return null;
+  var vert=window.matchMedia&&matchMedia('(max-width: 640px)').matches;
+  box.innerHTML='';var strips=[];var L=vert?H:W,step=L/N;
+  for(var k=0;k<N;k++){
+    var st=document.createElement('div');
+    st.style.cssText='position:absolute;left:0;top:0;overflow:hidden;background:#2E0610;backface-visibility:visible;will-change:transform;'+(vert?('width:'+W+'px;height:'+(step+0.8)+'px;transform-origin:50% 0'):('width:'+(step+0.8)+'px;height:'+H+'px;transform-origin:0 50%'));
+    var inn=document.createElement('div');
+    inn.style.cssText='position:absolute;'+(vert?('left:0;top:'+(-k*step)+'px;'):('top:0;left:'+(-k*step)+'px;'))+'width:'+W+'px;height:'+H+'px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#2E0610;border:1px solid rgba(243,233,214,.2)';
+    inn.innerHTML=cov.innerHTML;
+    var sh=document.createElement('div');sh.style.cssText='position:absolute;inset:0;pointer-events:none';
+    st.appendChild(inn);st.appendChild(sh);box.appendChild(st);strips.push({el:st,inn:inn,sh:sh});
+  }
+  return {cov:cov,box:box,strips:strips,W:W,H:H,vert:vert,step:step};
+}
+function render(){
+  if(!built||!built.cov.isConnected)built=setup();if(!built)return;
+  var m=/rotate[XY]\((-?[\d.]+)deg\)/.exec(built.cov.getAttribute('style')||'');var ang=m?Math.abs(parseFloat(m[1])):0;
+  if(ang===lastAng&&b0===built)return;lastAng=ang;b0=built;var open=Math.min(1,ang/176),bend=Math.sin(Math.PI*open);
+  var x=0,z=0,b=built;
+  var on=open>0.004;document.documentElement.classList.toggle('nbcurl-on',on);
+  b.box.style.visibility=on?'visible':'hidden';
+  b.box.style.opacity=open>0.72?Math.max(0,(1-open)/0.28).toFixed(3):'1';
+  function angAt(t){var a=open*176+58*bend*(Math.pow(t,1.2)-0.45);return a<0?0:(a>180?180:a);}
+  function shd(a){var r=a*Math.PI/180;return (1-Math.abs(Math.cos(r)))*0.42+(a>90?0.12:0);}
+  for(var k=0;k<N;k++){
+    var t=(k+0.5)/N,th=angAt(t),r=th*Math.PI/180,s=b.strips[k];
+    if(b.vert)s.el.style.transform='translate3d(0,'+x.toFixed(2)+'px,'+z.toFixed(2)+'px) rotateX('+th.toFixed(2)+'deg)';
+    else s.el.style.transform='translate3d('+x.toFixed(2)+'px,0,'+z.toFixed(2)+'px) rotateY('+(-th).toFixed(2)+'deg)';
+    s.inn.style.visibility=th>90?'hidden':'visible';
+    var a0=shd(angAt(k/N)),a1=shd(angAt((k+1)/N)),hl=Math.max(0,Math.sin(r*2))*0.10*bend;
+    s.sh.style.background='linear-gradient('+(b.vert?'to bottom':'to right')+',rgba(0,0,0,'+a0.toFixed(3)+'),rgba(0,0,0,'+a1.toFixed(3)+')),rgba(243,233,214,'+hl.toFixed(3)+')';
+    x+=b.step*Math.cos(r);z+=b.step*Math.sin(r);
+  }
+}
+function loop(){render();requestAnimationFrame(loop);}
+function start(){if(!document.querySelector('.nbcover')){setTimeout(start,300);return;}requestAnimationFrame(loop);}
+window.addEventListener('resize',function(){built=null;});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();}</script>
 <script>
 (function(){
 var els={},tpl=[];
