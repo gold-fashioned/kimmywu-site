@@ -72,7 +72,7 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 <section style="padding: 40px clamp(22px, 4vw, 48px) 0; box-sizing: border-box">
 <header style="display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 16px">
-<span class="tag-desk" style="font-family: 'Hanken Grotesk', system-ui, sans-serif; text-transform: uppercase; font-weight: 500; letter-spacing: 0.14em; font-size: 14px; color: #F4AEB8; min-width: 0">Relational &amp; sex therapy · New York</span>
+<span class="tag-desk" style="font-family: 'Hanken Grotesk', system-ui, sans-serif; text-transform: uppercase; font-weight: 500; letter-spacing: 0.14em; font-size: 14px; color: #F4AEB8; min-width: 0">Relational &amp; sex therapy&nbsp;· New&nbsp;York</span>
 <a href="https://goldfashioned.sessionshealth.com/" style="margin-left: auto; flex: none; text-decoration: none; background: #F3E9D6; color: #5A0B15; padding: 10px 18px; font-family: 'Hanken Grotesk', system-ui, sans-serif; text-transform: uppercase; font-weight: 500; letter-spacing: 0.14em; font-size: 14px; transform: rotate(-0.8deg); box-shadow: 0 4px 10px rgba(34, 6, 11, 0.35)" target="_blank" rel="noopener">Book a consult</a>
 </div>
 <a href="/" style="text-decoration: none; align-self: center; font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-style: italic; font-size: clamp(60px, 16.5vw, 96px); line-height: 1; white-space: nowrap; margin-top: 4px">Kimmy Wu</a>
@@ -85,7 +85,7 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 <span aria-hidden="true" style="color: #F4AEB8">·</span>
 <a href="/speaking" aria-current="page" style="text-decoration: none; color: #F4AEB8">Speaking</a>
 </nav>
-<span class="tag-phone" style="align-self: center; text-align: center; font-family: 'Hanken Grotesk', system-ui, sans-serif; text-transform: uppercase; font-weight: 500; letter-spacing: 0.14em; font-size: 14px; color: #F4AEB8">Relational &amp; sex therapy · New York</span>
+<span class="tag-phone" style="align-self: center; text-align: center; font-family: 'Hanken Grotesk', system-ui, sans-serif; text-transform: uppercase; font-weight: 500; letter-spacing: 0.14em; font-size: 14px; color: #F4AEB8">Relational &amp; sex therapy&nbsp;· New&nbsp;York</span>
 </header>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; padding: 80px 0 64px">
 <p class="lab">Speaking</p>
@@ -156,7 +156,7 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 <div style="text-align: left; width: 100%; display: flex; justify-content: center"><form class="letter rv" onsubmit="event.preventDefault(); this.querySelector('.sent').hidden=false; this.querySelector('button').disabled=true;">
 <label class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><span>Website</span><input name="website" tabindex="-1" autocomplete="off"></label><p class="salute">Dear Kimmy,</p>
 <label><span>My name is</span><input name="name" autocomplete="name" required=""></label>
-<label><span>and you can reach me at</span><input name="email" type="email" autocomplete="email" required="" placeholder="email"></label>
+<label><span>on behalf of</span><input name="org" autocomplete="organization" placeholder="organization, if any"></label><label><span>and you can reach me at</span><input name="email" type="email" autocomplete="email" required="" placeholder="email"></label>
 <label><span>I’m writing about</span><select name="topic"><option>Advising</option><option>Press &amp; writing</option><option selected="">Talks &amp; workshops</option><option>Something else</option></select></label>
 <label class="msg"><span class="sr">Message</span><textarea name="message" rows="5" placeholder="Your date, your audience, and what you’re hoping people leave with…"></textarea></label>
 <div class="foot"><button type="submit">Send</button><span class="note">Looking for therapy? <a href="https://goldfashioned.sessionshealth.com/" style="color: #5A0B15" target="_blank" rel="noopener">Book a free consult</a> instead, so your details stay private.</span></div>
@@ -180,8 +180,8 @@ document.querySelectorAll('form.letter').forEach(function(f){
     btn.disabled=true; btn.textContent='Sending…'; if(err) err.hidden=true;
     var d={}; new FormData(f).forEach(function(v,k){d[k]=v}); d.page=location.pathname;
     try{
-      var r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
-      if(!r.ok) throw 0;
+      var r=await fetch('https://script.google.com/macros/s/AKfycbykuW1R1qpp8MjknKiK-709k0NfDg_VKaxhIkALWP_lsBkBT91XNazQF-G9OcADINdCTQ/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+      var j=await r.json(); if(!j.ok) throw 0;
       sent.hidden=false; btn.textContent='Sent';
     }catch(_){
       btn.disabled=false; btn.textContent='Send';
