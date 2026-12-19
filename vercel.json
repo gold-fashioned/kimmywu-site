@@ -1,6 +1,103 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/linkinbio",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/details",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/business-partners-counseling",
+      "destination": "/therapy",
+      "permanent": true
+    },
+    {
+      "source": "/therapy-for-individuals",
+      "destination": "/therapy",
+      "permanent": true
+    },
+    {
+      "source": "/about-me",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/about#contact",
+      "permanent": true
+    },
+    {
+      "source": "/relationship-therapy",
+      "destination": "/therapy",
+      "permanent": true
+    },
+    {
+      "source": "/individual-therapy",
+      "destination": "/therapy",
+      "permanent": true
+    },
+    {
+      "source": "/sex-therapy",
+      "destination": "/therapy",
+      "permanent": true
+    },
+    {
+      "source": "/cofounder-mediation",
+      "destination": "/therapy",
+      "permanent": true
+    },
+    {
+      "source": "/faqs",
+      "destination": "/questions",
+      "permanent": true
+    },
+    {
+      "source": "/policies",
+      "destination": "/questions",
+      "permanent": true
+    },
+    {
+      "source": "/disclaimers",
+      "destination": "/questions",
+      "permanent": true
+    },
+    {
+      "source": "/thought-leadership",
+      "destination": "/speaking",
+      "permanent": true
+    },
+    {
+      "source": "/rec-reading",
+      "destination": "/notes",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sex-power-and-the-dating-marketplace-part-2",
+      "destination": "/blog/sex-power-and-the-dating-marketplace-part-1",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sex-power-and-the-dating-marketplace-part-3",
+      "destination": "/blog/sex-power-and-the-dating-marketplace-part-1",
+      "permanent": true
+    },
+    {
+      "source": "/blog/love-addiction",
+      "destination": "/blog/trauma-bond",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
