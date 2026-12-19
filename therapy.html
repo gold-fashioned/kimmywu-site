@@ -68,6 +68,7 @@ mask:radial-gradient(circle 10px at 0 50%,#0000 98%,#000) left/51% 100% no-repea
 .pat{min-height:100vh;display:flex;flex-direction:column}.pat>*{flex:none}.pat>footer{margin-top:auto}
 @media (min-width: 641px){.wantlist{left:-14px!important;top:-112px!important}}
 .mainnav{position:relative;z-index:30}header:has(.mainnav){z-index:40!important}
+@media (max-width:640px){.mainnav>.navdrop:first-child .drop{left:-2px!important;transform:rotate(-3deg)!important}}
 </style>
 <style>html,body{overflow-x:clip}</style><link rel="canonical" href="https://kimmywu.com/therapy"><meta property="og:url" content="https://kimmywu.com/therapy"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
@@ -81,7 +82,7 @@ mask:radial-gradient(circle 10px at 0 50%,#0000 98%,#000) left/51% 100% no-repea
 </div>
 <a href="/" style="text-decoration: none; align-self: center; font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-style: italic; font-size: clamp(60px, 16.5vw, 96px); line-height: 1; white-space: nowrap; margin-top: 4px">Kimmy Wu</a>
 <nav class="mainnav" aria-label="Main" style="align-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; padding: 10px 0; border-top: 1px solid rgba(243, 233, 214, 0.35); border-bottom: 1px solid rgba(243, 233, 214, 0.35); min-width: min(640px, 100%); font-family: 'Hanken Grotesk', system-ui, sans-serif; text-transform: uppercase; font-weight: 500; letter-spacing: 0.14em; font-size: 15px">
-<a href="/therapy" aria-current="page" style="text-decoration: none; color: #F4AEB8">Therapy</a>
+<span class="navdrop"><a href="/therapy" aria-current="page" style="text-decoration: none; color: #F4AEB8">Therapy</a><a class="drop" href="/questions">Q’s &amp; policies</a></span>
 <span aria-hidden="true" style="color: #F4AEB8">·</span>
 <span class="navdrop"><a href="/notes" style="text-decoration: none">Notes</a><a class="drop" href="/blog">the secret library</a></span>
 <span aria-hidden="true" style="color: #F4AEB8">·</span>

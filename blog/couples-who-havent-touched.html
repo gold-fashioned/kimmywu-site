@@ -120,6 +120,7 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 .sheet .end a.rd{background:#400913;color:#F3E9D6;text-decoration:none;padding:14px 24px;border-radius:999px;font-weight:600}
 .sheet .end a{color:#400913}
 .mainnav{position:relative;z-index:30}header:has(.mainnav){z-index:40!important}
+@media (max-width:640px){.mainnav>.navdrop:first-child .drop{left:-2px!important;transform:rotate(-3deg)!important}}
 
 .nt{position:relative;white-space:nowrap}
 .nt .mnote.inl{position:absolute;left:100%;top:50%;margin:0 0 0 6px;white-space:nowrap;transform:translateY(-55%) rotate(var(--tilt,-3deg))}
@@ -143,7 +144,7 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 </div>
 <a href="/" style="text-decoration: none; align-self: center; font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-style: italic; font-size: clamp(60px, 16.5vw, 96px); line-height: 1; white-space: nowrap; margin-top: 4px">Kimmy Wu</a>
 <nav class="mainnav" aria-label="Main" style="align-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; padding: 10px 0; border-top: 1px solid rgba(243, 233, 214, 0.35); border-bottom: 1px solid rgba(243, 233, 214, 0.35); min-width: min(640px, 100%); font-family: 'Hanken Grotesk', system-ui, sans-serif; text-transform: uppercase; font-weight: 500; letter-spacing: 0.14em; font-size: 15px">
-<a href="/therapy" style="text-decoration: none">Therapy</a>
+<span class="navdrop"><a href="/therapy" style="text-decoration: none">Therapy</a><a class="drop" href="/questions">Q’s &amp; policies</a></span>
 <span aria-hidden="true" style="color: #F4AEB8">·</span>
 <span class="navdrop"><a href="/notes" aria-current="page" style="text-decoration: none; color: #F4AEB8">Notes</a><a class="drop" href="/blog">the secret library</a></span>
 <span aria-hidden="true" style="color: #F4AEB8">·</span>
