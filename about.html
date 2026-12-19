@@ -221,13 +221,13 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 <section id="contact" aria-label="Get in touch" style="padding: 104px clamp(18px, 4vw, 48px) 120px; border-top: 1px solid rgba(243, 233, 214, 0.28); display: flex; flex-direction: column; align-items: center; gap: 22px">
 <span class="scrib" style="transform: rotate(-3deg)">for advising, press, talks, or anything else</span>
 <form class="letter rv" onsubmit="event.preventDefault(); this.querySelector('.sent').hidden=false; this.querySelector('button').disabled=true;">
-<p class="salute">Dear Kimmy,</p>
+<label class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><span>Website</span><input name="website" tabindex="-1" autocomplete="off"></label><p class="salute">Dear Kimmy,</p>
 <label><span>My name is</span><input name="name" autocomplete="name" required=""></label>
 <label><span>and you can reach me at</span><input name="email" type="email" autocomplete="email" required="" placeholder="email"></label>
 <label><span>I’m writing about</span><select name="topic"><option>Advising</option><option>Press &amp; writing</option><option>Talks &amp; workshops</option><option>Something else</option></select></label>
 <label class="msg"><span class="sr">Message</span><textarea name="message" rows="5" placeholder="Tell me a little more…"></textarea></label>
 <div class="foot"><button type="submit">Send</button><span class="note">Looking for therapy? <a href="https://goldfashioned.sessionshealth.com/" style="color: #5A0B15" target="_blank" rel="noopener">Book a free consult</a> instead, so your details stay private.</span></div>
-<p class="sent" hidden="">Thank you. I’ll write back soon.</p>
+<p class="err" hidden="" role="alert" style="margin:.6em 0 0;color:#5A0B15">That didn’t go through. Please try again, or email hello@kimmywu.com.</p><p class="sent" hidden="">Thank you. I’ll write back soon.</p>
 </form>
 </section>
 
@@ -238,5 +238,23 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 
 </div>
 
-<style>.anim-wait{animation-play-state:paused!important}</style><script>(function(){if(!('IntersectionObserver' in window))return;var els=[].slice.call(document.querySelectorAll('.anim-drop,.anim-pop,.anim-slide,.anim-slide2'));var vh=window.innerHeight;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('anim-wait');io.unobserve(e.target);}});},{threshold:0.25});els.forEach(function(el){if(el.getBoundingClientRect().top>vh*0.8){el.classList.add('anim-wait');io.observe(el);}});})();</script></body>
+<style>.anim-wait{animation-play-state:paused!important}</style><script>(function(){if(!('IntersectionObserver' in window))return;var els=[].slice.call(document.querySelectorAll('.anim-drop,.anim-pop,.anim-slide,.anim-slide2'));var vh=window.innerHeight;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('anim-wait');io.unobserve(e.target);}});},{threshold:0.25});els.forEach(function(el){if(el.getBoundingClientRect().top>vh*0.8){el.classList.add('anim-wait');io.observe(el);}});})();</script><script>
+document.querySelectorAll('form.letter').forEach(function(f){
+  f.removeAttribute('onsubmit');
+  f.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var btn=f.querySelector('button'), sent=f.querySelector('.sent'), err=f.querySelector('.err');
+    btn.disabled=true; btn.textContent='Sending…'; if(err) err.hidden=true;
+    var d={}; new FormData(f).forEach(function(v,k){d[k]=v}); d.page=location.pathname;
+    try{
+      var r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+      if(!r.ok) throw 0;
+      sent.hidden=false; btn.textContent='Sent';
+    }catch(_){
+      btn.disabled=false; btn.textContent='Send';
+      if(err) err.hidden=false;
+    }
+  });
+});
+</script></body>
 </html>
