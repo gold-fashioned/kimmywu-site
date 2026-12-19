@@ -227,7 +227,7 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 <label><span>I’m writing about</span><select name="topic"><option>Advising</option><option>Press &amp; writing</option><option>Talks &amp; workshops</option><option>Something else</option></select></label>
 <label class="msg"><span class="sr">Message</span><textarea name="message" rows="5" placeholder="Tell me a little more…"></textarea></label>
 <div class="foot"><button type="submit">Send</button><span class="note">Looking for therapy? <a href="https://goldfashioned.sessionshealth.com/" style="color: #5A0B15" target="_blank" rel="noopener">Book a free consult</a> instead, so your details stay private.</span></div>
-<p class="err" hidden="" role="alert" style="margin:.6em 0 0;color:#5A0B15">That didn’t go through. Please try again, or email hello@kimmywu.com.</p><p class="sent" hidden="">Thank you. I’ll write back soon.</p>
+<p class="err" hidden="" role="alert" style="margin:.6em 0 0;color:#5A0B15">That didn’t go through. Please try again, or email hello@kimmywu.com.</p><p class="rc">Protected by reCAPTCHA. Google’s <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply.</p><p class="sent" hidden="">Thank you. I’ll write back soon.</p>
 </form>
 </section>
 
@@ -238,14 +238,24 @@ a{color:#F3E9D6}a:hover{color:#FFFFFF}
 
 </div>
 
-<style>.anim-wait{animation-play-state:paused!important}</style><script>(function(){if(!('IntersectionObserver' in window))return;var els=[].slice.call(document.querySelectorAll('.anim-drop,.anim-pop,.anim-slide,.anim-slide2'));var vh=window.innerHeight;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('anim-wait');io.unobserve(e.target);}});},{threshold:0.25});els.forEach(function(el){if(el.getBoundingClientRect().top>vh*0.8){el.classList.add('anim-wait');io.observe(el);}});})();</script><script>
+<style>.anim-wait{animation-play-state:paused!important}</style><script>(function(){if(!('IntersectionObserver' in window))return;var els=[].slice.call(document.querySelectorAll('.anim-drop,.anim-pop,.anim-slide,.anim-slide2'));var vh=window.innerHeight;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('anim-wait');io.unobserve(e.target);}});},{threshold:0.25});els.forEach(function(el){if(el.getBoundingClientRect().top>vh*0.8){el.classList.add('anim-wait');io.observe(el);}});})();</script><style>.grecaptcha-badge{visibility:hidden}.letter .rc{margin:2px 0 0;font-size:12px;line-height:1.5;color:rgba(78,21,32,.7);font-family:'Hanken Grotesk',system-ui,sans-serif}.letter .rc a{color:inherit}</style>
+<script>
+var RC_KEY='6LdBqUsuAAAAAAUC0cBIquwCwkwr9rexfWWdJ5pG', rcLoad=null;
+function rcReady(){ // load Google's check only once someone starts filling in a form
+  if(!rcLoad) rcLoad=new Promise(function(res){var s=document.createElement('script');s.src='https://www.google.com/recaptcha/api.js?render='+RC_KEY;s.async=true;s.onload=function(){grecaptcha.ready(res)};s.onerror=function(){res()};document.head.appendChild(s);});
+  return rcLoad;
+}
+async function rcToken(){try{await rcReady();return window.grecaptcha?await grecaptcha.execute(RC_KEY,{action:'contact'}):''}catch(_){return ''}}
+document.querySelectorAll('form.letter').forEach(function(f){f.addEventListener('focusin',rcReady,{once:true});});
+</script>
+<script>
 document.querySelectorAll('form.letter').forEach(function(f){
   f.removeAttribute('onsubmit');
   f.addEventListener('submit', async function(e){
     e.preventDefault();
     var btn=f.querySelector('button'), sent=f.querySelector('.sent'), err=f.querySelector('.err');
     btn.disabled=true; btn.textContent='Sending…'; if(err) err.hidden=true;
-    var d={}; new FormData(f).forEach(function(v,k){d[k]=v}); d.page=location.pathname;
+    var d={}; new FormData(f).forEach(function(v,k){d[k]=v}); d.page=location.pathname; d.token=await rcToken();
     try{
       var r=await fetch('https://script.google.com/macros/s/AKfycbykuW1R1qpp8MjknKiK-709k0NfDg_VKaxhIkALWP_lsBkBT91XNazQF-G9OcADINdCTQ/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
       var j=await r.json(); if(!j.ok) throw 0;
