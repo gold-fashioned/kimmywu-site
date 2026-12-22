@@ -37,7 +37,7 @@ a{color:#211C19}a:hover{color:#211C19}
 .dots{flex:1;border-bottom:2px dotted rgba(64,9,19,.45);transform:translateY(-6px);min-width:24px}
 .dots{flex:1;border-bottom:2px dotted rgba(64,9,19,.45);transform:translateY(-6px);min-width:24px}
 .reel{aspect-ratio:9/16;background:#E2D9CC;border:1px solid rgba(33,28,25,.35);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;box-shadow:0 14px 30px rgba(58,42,34,0.5);position:relative;overflow:hidden}
-.reel.cover{background:linear-gradient(to top,rgba(42,5,12,.97) 0%,rgba(42,5,12,.9) 24%,rgba(42,5,12,.35) 46%,rgba(42,5,12,0) 64%),var(--img) center 30%/cover #2E0610}.reel.cover::before,.reel.cover::after{background:repeating-linear-gradient(90deg,#2A050C 0 10px,rgba(249,247,243,.6) 10px 18px)!important;z-index:1}.reel.cover .play{top:60%!important;background:rgba(249,247,243,.92)!important;border-color:#F9F7F3!important;color:#211C19!important;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.reel.cover{background:linear-gradient(to top,rgba(42,5,12,.97) 0%,rgba(42,5,12,.9) 24%,rgba(42,5,12,.35) 46%,rgba(42,5,12,0) 64%),var(--img) center 30%/cover #2E0610}.reel.cover::before,.reel.cover::after{background:repeating-linear-gradient(90deg,#2A050C 0 10px,rgba(249,247,243,.6) 10px 18px)!important;z-index:1}.reel.cover>span:not(.play){color:#F9F7F3!important}.cover>span:not(.play):first-of-type{color:#E6B9C1!important}.cover .play{top:60%!important;background:rgba(249,247,243,.92)!important;border-color:#F9F7F3!important;color:#211C19!important;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .reel .ph{position:absolute;inset:0;background:var(--ph) center 30%/cover #2E0610;filter:saturate(.62) contrast(.86) brightness(1.06) sepia(.12) hue-rotate(-12deg);z-index:0}.reel .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(42,5,12,.97) 0%,rgba(42,5,12,.9) 24%,rgba(42,5,12,.35) 46%,rgba(42,5,12,0) 64%),rgba(244,174,184,.10)}.reel.live>span:not(.ph):not(.play){position:relative;z-index:2}.reel.live .play{z-index:2;top:46%!important}
 @media (min-width: 641px){.reels{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;grid-template-columns:none!important;max-width:none!important;gap:clamp(18px,2.4vw,34px)!important}.reels .reel{aspect-ratio:9/16}.reels .reel.more{padding:22px;gap:8px;background:#E2D9CC radial-gradient(120% 90% at 100% 0%,rgba(244,174,184,.10),transparent 60%)}.reels .reel.more>span:nth-child(3){font-size:clamp(24px,2.4vw,34px)!important;line-height:1.05!important}.more-note{display:block;font-family:'EB Garamond',Georgia,serif;font-size:17px;line-height:1.35;color:#5A524C;margin-top:4px}}
 @media (max-width: 640px){.more-note{display:none}}
@@ -128,7 +128,7 @@ a{color:#211C19}a:hover{color:#211C19}
 <p class="lab">The library</p>
 <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(28px, 3vw, 38px); line-height: 1.15">Short pieces on desire, couples, and the rules we learned <em>without being told.</em></p>
 </div>
-<a href="/blog" style="text-decoration: none; border: 1px solid #F9F7F3; padding: 16px 28px; border-radius: 999px; font-weight: 600">Browse the shelf →</a>
+<a href="/blog" style="text-decoration: none; color: #211C19; border: 1px solid #211C19; padding: 16px 28px; border-radius: 999px; font-weight: 600">Browse the shelf →</a>
 </section>
 
 <section aria-label="Contents" style="padding: 104px clamp(18px, 4vw, 48px) 120px; border-top: 1px solid rgba(33,28,25,0.28); display: flex; flex-direction: column; gap: 34px">
@@ -195,7 +195,7 @@ a{color:#211C19}a:hover{color:#211C19}
 <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(30px, 3.2vw, 40px); line-height: 1.15">Essays on the unnamed, in your inbox.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
-<a href="https://kimmywu.substack.com/" style="text-decoration: none; border: 1px solid #F9F7F3; padding: 16px 28px; border-radius: 999px; font-weight: 600" target="_blank" rel="noopener">Subscribe on Substack</a>
+<a href="https://kimmywu.substack.com/" style="text-decoration: none; background: #6E1226; color: #F9F7F3; border: 1px solid #6E1226; padding: 16px 28px; border-radius: 999px; font-weight: 600" target="_blank" rel="noopener">Subscribe on Substack</a>
 <span style="font-size: 15px; color: #5A524C">These pieces are for general reflection, not therapy or advice for your situation. Reading them doesn’t create a therapist-client&nbsp;relationship.</span>
 </div>
 </section>
